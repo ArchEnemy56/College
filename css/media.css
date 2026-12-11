@@ -1,0 +1,258 @@
+/* ========================================
+   МЕДИА-ЗАПРОСЫ И АДАПТИВНОСТЬ
+   ========================================
+   Автор: Демонстрационный макет
+   Версия: 2.0.0
+   Точки адаптации: 1440, 1280, 1024, 960, 768, 480, 440, 360
+   Навигация превращается в бургер на ≤768px (включая 768).
+   ======================================== */
+
+/* --- 1440px и меньше: лёгкое сжатие сетки --- */
+@media (max-width: 1440px) {
+  .section { padding: 64px 0; }
+  .hero { padding: 64px 0 74px; }
+  .footer-grid { gap: 28px; }
+}
+
+/* --- 1280px и меньше: уплотнение сеток --- */
+@media (max-width: 1280px) {
+  .container { width: min(var(--container), calc(100% - 36px)); }
+  .quick-grid { gap: 14px; }
+  .cards-grid { gap: 18px; }
+  .hero-grid { gap: 40px; }
+
+  /* Меню: в зоне 1025–1280px 15px уже не умещается в один ряд,
+     берём 13px с компактными отступами (≈959px суммарно — влезает) */
+  .main-nav { gap: 2px; }
+
+  .main-nav a,
+  .nav-trigger {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+}
+
+/* --- 1024px и меньше: сетки по 2 колонки, меню переносится в две строки --- */
+@media (max-width: 1024px) {
+  .main-nav {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .main-nav a,
+  .nav-trigger {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .hero-grid {
+    gap: 30px;
+  }
+
+  .quick-grid,
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* --- 960px и меньше: уменьшенные отступы и карточки --- */
+@media (max-width: 960px) {
+  .hero { padding: 54px 0 62px; }
+  .hero h1 { font-size: 44px; }
+  .section { padding: 52px 0; }
+  .article-card img { height: 170px; }
+  .hero-card img { height: 200px; }
+  .content table { font-size: 13px; }
+  .content th,
+  .content td { padding: 10px; }
+}
+
+/* --- 768px и меньше: БУРГЕР-МЕНЮ и одноколоночные раскладки --- */
+@media (max-width: 768px) {
+  .container { width: min(var(--container), calc(100% - 32px)); }
+
+  .topbar-inner {
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+  }
+
+  .header-main {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    width: 100%;
+  }
+
+  .search-form { flex: 1; min-width: 0; }
+  .search-form input { width: 100%; }
+
+  /* Бургер */
+  .main-nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 0 14px;
+    gap: 2px;
+  }
+
+  .main-nav.is-open { display: flex; }
+
+  .main-nav > li { width: 100%; }
+
+  .main-nav a,
+  .nav-trigger {
+    padding: 13px;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  /* Подменю анимируется через max-height (display:none так нельзя):
+     закрыто — max-height:0 и overflow:hidden, открыто — раскрывается плавно */
+  .submenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    min-width: 0;
+    margin: 0 0 0 14px;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding-bottom .3s ease;
+  }
+
+  .has-submenu.is-open .submenu {
+    max-height: 400px;
+    padding-bottom: 5px;
+  }
+
+  .menu-toggle { display: block; }
+
+  /* Раскладки */
+  .hero-grid,
+  .split,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .section { padding: 46px 0; }
+  .hero { padding: 44px 0 52px; }
+  .hero h1 { font-size: 36px; }
+  .hero p { font-size: 16px; }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .floating-actions { right: 16px; bottom: 16px; }
+}
+
+/* --- 480px и меньше: максимально гибкая мобильная версия --- */
+@media (max-width: 480px) {
+  .container { width: min(var(--container), calc(100% - 24px)); }
+
+  .brand { gap: 10px; }
+  .brand-mark { width: 42px; height: 42px; }
+
+  .topbar-inner { font-size: 12px; }
+
+  .hero { padding: 38px 0 44px; }
+  .hero h1 { font-size: 30px; }
+  .hero-card { padding: 18px; }
+  .hero-card img { height: 180px; }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .hero-actions .button { width: 100%; }
+
+  .section { padding: 40px 0; }
+
+  .quick-grid,
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-card img { height: 200px; }
+  .info-card { padding: 20px; }
+
+  .content table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .faq-question { padding: 16px 18px; }
+  .faq-answer.is-open { padding: 0 18px 18px; }
+
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer { padding: 40px 0 18px; }
+
+  .floating-actions { right: 12px; bottom: 12px; gap: 10px; }
+  .float-button { width: 46px; height: 46px; }
+}
+
+/* --- 440px и меньше: компактные контролы --- */
+@media (max-width: 440px) {
+  .main-nav a,
+  .nav-trigger { font-size: 14px; }
+
+  .search-form input { padding: 9px 13px; }
+
+  .quick-card { min-height: 132px; padding: 18px; }
+
+  .brand small { font-size: 11px; }
+}
+
+/* --- 360px и меньше: узкие экраны --- */
+@media (max-width: 360px) {
+  .container { width: calc(100% - 20px); }
+
+  .hero h1 { font-size: 27px; }
+
+  .float-button { width: 44px; height: 44px; }
+  .floating-actions { gap: 8px; }
+}
+
+/* --- Поддержка prefers-reduced-motion (доступность) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
