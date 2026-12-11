@@ -700,8 +700,9 @@ button { cursor: pointer; }
 .map-embed iframe {
   display: block;
   width: 100%;
-  min-height: 340px;
-  height: 100%;
+  flex: 1;
+  min-height: 320px;
+  height: auto;
   border: 0;
 }
 
