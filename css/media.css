@@ -132,12 +132,14 @@
     margin: 0 0 0 14px;
     padding: 0;
     max-height: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transition: max-height .3s ease, padding-bottom .3s ease;
   }
 
   .has-submenu.is-open .submenu {
-    max-height: 400px;
+    max-height: min(68vh, 560px);
     padding-bottom: 5px;
   }
 
@@ -254,5 +256,246 @@
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   КОМПЛЕКСНЫЕ МОБИЛЬНЫЕ ИСПРАВЛЕНИЯ
+   Проверка узких экранов: 360 / 390 / 430 / 480 / 768 px.
+   ========================================================= */
+
+/* Базовая геометрия адаптивных блоков */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .contact-grid > *,
+  .info-card,
+  .map-card,
+  .contact-summary,
+  .content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .content,
+  .info-card,
+  .map-card {
+    overflow-wrap: break-word;
+  }
+
+  .content img,
+  .content video,
+  .content iframe {
+    max-width: 100%;
+  }
+
+  .content a,
+  .info-list a,
+  .footer a {
+    overflow-wrap: anywhere;
+  }
+
+  .map-card {
+    width: 100%;
+  }
+}
+
+/* Яндекс.Карта: растягиваем iframe на всю ширину карточки и задаём
+   явную высоту. Внешний iframe больше не зависит от собственного
+   значения по умолчанию (около 300 px). */
+.map-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf3f6;
+}
+
+.map-frame > iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  border: 0;
+  border-radius: 0;
+}
+
+/* На телефонах — одна колонка и крупная, полноценная карта */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-card {
+    box-sizing: border-box;
+    padding: 18px;
+  }
+
+  .map-frame {
+    width: 100%;
+    height: clamp(270px, 72vw, 360px);
+    min-height: 270px;
+    max-height: 360px;
+  }
+
+  .map-frame > iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-card {
+    padding: 16px;
+  }
+
+  .map-frame {
+    height: clamp(260px, 76vw, 330px);
+    min-height: 260px;
+  }
+}
+
+/* Официальные таблицы с парами "название — значение":
+   на телефонах превращаем каждую строку в вертикальную карточку.
+   Это устраняет узкую колонку и обрезание длинных названий. */
+@media (max-width: 600px) {
+  .content table.official-data-table--stacked,
+  .content table.responsive-data-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    overflow: visible;
+    white-space: normal;
+    margin: 18px 0;
+  }
+
+  .content table.official-data-table--stacked tbody,
+  .content table.responsive-data-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .content table.official-data-table--stacked tr,
+  .content table.responsive-data-table tr {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .content table.official-data-table--stacked th,
+  .content table.official-data-table--stacked td,
+  .content table.responsive-data-table th,
+  .content table.responsive-data-table td {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .content table.official-data-table--stacked th,
+  .content table.responsive-data-table th {
+    background: var(--surface-soft);
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .content table.official-data-table--stacked td,
+  .content table.responsive-data-table td {
+    color: var(--ink);
+  }
+}
+
+/* Таблица руководства имеет два столбца ("ФИО" и "Должность").
+   Сохраняем табличное расположение, но разрешаем перенос текста. */
+@media (max-width: 600px) {
+  .content table.official-data-table:not(.official-data-table--stacked) {
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .content table.official-data-table:not(.official-data-table--stacked) th,
+  .content table.official-data-table:not(.official-data-table--stacked) td {
+    box-sizing: border-box;
+    padding: 9px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+}
+
+/* На самых узких устройствах предотвращаем сжатие элементов сетки
+   и случайное появление горизонтальной прокрутки всей страницы. */
+@media (max-width: 480px) {
+  .sveden-grid,
+  .quick-grid,
+  .cards-grid,
+  .contact-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .container,
+  .section,
+  .page-hero,
+  .footer,
+  main,
+  header {
+    min-width: 0;
+  }
+
+  .brand,
+  .brand > span:last-child,
+  .header-actions,
+  .search-form {
+    min-width: 0;
+  }
+
+  .brand strong {
+    overflow-wrap: anywhere;
+  }
+
+  .content h1,
+  .content h2,
+  .content h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .floating-actions {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
