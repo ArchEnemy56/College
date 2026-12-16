@@ -304,54 +304,11 @@
   }
 }
 
-/* Яндекс.Карта: растягиваем iframe на всю ширину карточки и задаём
-   явную высоту. Внешний iframe больше не зависит от собственного
-   значения по умолчанию (около 300 px). */
-.map-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: 360px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #edf3f6;
-}
-
-.map-frame > iframe {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: 100% !important;
-  border: 0;
-  border-radius: 0;
-}
-
-/* На телефонах — одна колонка и крупная, полноценная карта */
+/* Карта на телефонах: плотнее внутренние отступы карточки */
 @media (max-width: 768px) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .map-card {
     box-sizing: border-box;
     padding: 18px;
-  }
-
-  .map-frame {
-    width: 100%;
-    height: clamp(270px, 72vw, 360px);
-    min-height: 270px;
-    max-height: 360px;
-  }
-
-  .map-frame > iframe {
-    width: 100% !important;
-    height: 100% !important;
   }
 }
 
@@ -359,81 +316,12 @@
   .map-card {
     padding: 16px;
   }
-
-  .map-frame {
-    height: clamp(260px, 76vw, 330px);
-    min-height: 260px;
-  }
-}
-
-/* Официальные таблицы с парами "название — значение":
-   на телефонах превращаем каждую строку в вертикальную карточку.
-   Это устраняет узкую колонку и обрезание длинных названий. */
-@media (max-width: 600px) {
-  .content table.official-data-table--stacked,
-  .content table.responsive-data-table {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    border: 0;
-    border-collapse: separate;
-    border-spacing: 0;
-    table-layout: auto;
-    overflow: visible;
-    white-space: normal;
-    margin: 18px 0;
-  }
-
-  .content table.official-data-table--stacked tbody,
-  .content table.responsive-data-table tbody {
-    display: block;
-    width: 100%;
-  }
-
-  .content table.official-data-table--stacked tr,
-  .content table.responsive-data-table tr {
-    display: block;
-    width: 100%;
-    margin: 0 0 12px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-  }
-
-  .content table.official-data-table--stacked th,
-  .content table.official-data-table--stacked td,
-  .content table.responsive-data-table th,
-  .content table.responsive-data-table td {
-    display: block;
-    box-sizing: border-box;
-    width: 100% !important;
-    max-width: 100%;
-    padding: 10px 12px;
-    border: 0;
-    text-align: left;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: normal;
-  }
-
-  .content table.official-data-table--stacked th,
-  .content table.responsive-data-table th {
-    background: var(--surface-soft);
-    color: var(--navy);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .content table.official-data-table--stacked td,
-  .content table.responsive-data-table td {
-    color: var(--ink);
-  }
 }
 
 /* Таблица руководства имеет два столбца ("ФИО" и "Должность").
    Сохраняем табличное расположение, но разрешаем перенос текста. */
 @media (max-width: 600px) {
-  .content table.official-data-table:not(.official-data-table--stacked) {
+  .content table.official-data-table {
     display: table;
     width: 100%;
     max-width: 100%;
@@ -442,8 +330,8 @@
     white-space: normal;
   }
 
-  .content table.official-data-table:not(.official-data-table--stacked) th,
-  .content table.official-data-table:not(.official-data-table--stacked) td {
+  .content table.official-data-table th,
+  .content table.official-data-table td {
     box-sizing: border-box;
     padding: 9px 8px;
     white-space: normal;
@@ -497,5 +385,20 @@
   .floating-actions {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Плавающие кнопки (телефон / наверх) висят поверх страницы и на узких
+   экранах наступают на нижнюю строку футера. См. стили .floating-actions. */
+@media (max-width: 1319px) {
+  .footer-bottom {
+    padding-right: 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-bottom {
+    padding-right: 0;
+    padding-bottom: 128px;
   }
 }

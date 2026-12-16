@@ -185,7 +185,9 @@ button { cursor: pointer; }
 
 .main-nav {
   display: flex;
-  align-items: center;
+  /* baseline: двухстрочный пункт «Сведения…» не съезжает —
+     первые строки всех пунктов стоят на одной базовой линии */
+  align-items: baseline;
   gap: 4px;
   list-style: none;
   padding: 0;
@@ -298,6 +300,9 @@ button { cursor: pointer; }
   }
 }
 
+/* Типографика: перенос не должен отрывать тире от предыдущего слова */
+.nb { white-space: nowrap; }
+
 /* --- Главный экран (Hero) --- */
 .hero {
   background: linear-gradient(115deg, #17324d 0%, #245a7c 60%, #3c7d98 100%);
@@ -313,7 +318,8 @@ button { cursor: pointer; }
 }
 
 .eyebrow {
-  color: var(--gold);
+  /* #8a6110 на --sky/#fff: контраст ≥ 4.5:1 (WCAG AA) */
+  color: #8a6110;
   text-transform: uppercase;
   letter-spacing: .13em;
   font-size: 12px;
@@ -449,17 +455,63 @@ button { cursor: pointer; }
   box-shadow: 0 5px 16px rgba(21,45,65,.03);
 }
 
+/* Интерактивная карточка: на наведении «поднимается» — тень усиливается,
+   рамка подсвечивается, номер и заголовок меняют цвет. Только для
+   устройств, где hover реально работает (на тач-экранах правил нет). */
+@media (hover: hover) {
+  .quick-card {
+    transition:
+      transform .18s ease,
+      box-shadow .18s ease,
+      border-color .18s ease;
+  }
+
+  .quick-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: var(--shadow);
+  }
+
+  .quick-card:hover span { color: var(--blue); }
+
+  .quick-card:hover h3 { color: var(--blue); }
+}
+
+/* Фокус с клавиатуры — тот же «поднятый» вид, что и при наведении */
+.quick-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+}
+
+/* При prefers-reduced-motion — без подъёма, но подсветка рамки и тени
+   остаётся (это не движение, а изменение теней) */
+@media (prefers-reduced-motion: reduce) {
+  .quick-card,
+  .quick-card span,
+  .quick-card h3 {
+    transition: none;
+  }
+
+  .quick-card:hover,
+  .quick-card:focus-visible {
+    transform: none;
+  }
+}
+
 .quick-card span {
   display: block;
   color: var(--gold);
   font-size: 23px;
   font-weight: 800;
+  transition: color .18s ease;
 }
 
 .quick-card h3 {
   margin: 8px 0 5px;
   color: var(--navy);
   font-size: 18px;
+  transition: color .18s ease;
 }
 
 .quick-card p {
@@ -870,10 +922,6 @@ mark {
 }
 
 /* --- Обновления прототипа ЧПОУ «СПК» --- */
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-}
 
 
 .sveden-return {
@@ -951,6 +999,11 @@ mark {
 }
 
 .empty-state p:last-child { margin-bottom: 0; }
+
+/* Компактный вариант для врезок внутри наполненных разделов */
+.empty-state.compact-empty {
+  padding: 18px 20px;
+}
 
 .status-note {
   margin-top: 18px;

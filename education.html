@@ -1,14 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
@@ -43,7 +33,7 @@
 <div class="nav-wrap"><div class="container">
 <nav aria-label="Основное меню">
 <ul class="main-nav" id="main-navigation">
-<li class="nav-official"><a href="education.html">Сведения об образовательной организации</a></li>
+<li class="nav-official"><a href="education.html" aria-current="page">Сведения об образовательной организации</a></li>
 <li class="has-submenu">
 <button aria-controls="submenu-college" aria-expanded="false" aria-haspopup="true" class="nav-trigger" type="button">Колледж</button>
 <ul class="submenu" id="submenu-college">
@@ -63,11 +53,45 @@
 </nav>
 </div></div>
 </header>
-<main id="main"><section class="page-hero"><div class="container"><span class="eyebrow">Официальные сведения</span><h1>Сведения об образовательной организации</h1><p>Официальные сведения о ЧПОУ «СПК». Разделы и пункты меню сформированы по материалам колледжа; часть подразделов будет заполнена после подготовки и передачи документов.</p></div></section><section class="section" id="sveden-index"><div class="container"><div class="callout"><strong>Сведения по предоставленным материалам.</strong> Заполнены данные из документов и последней информации колледжа. Остальные подразделы будут дополняться после получения и утверждения соответствующих материалов.</div><div class="sveden-grid"><a class="quick-card" href="#basic"><span>01</span><h3>Основные сведения</h3><p>Официальное название, дата создания, учредитель, адрес и контакты</p></a><a class="quick-card" href="organs.html"><span>02</span><h3>Структура и органы управления</h3><p>Раздел будет заполнен после подготовки документов</p></a><a class="quick-card" href="#docs"><span>03</span><h3>Документы</h3><p>Устав и положения колледжа</p></a><a class="quick-card" href="#education"><span>04</span><h3>Образование</h3><p>Информация будет добавлена позднее</p></a><a class="quick-card" href="#standards"><span>05</span><h3>Образовательные стандарты и требования</h3><p>Информация будет добавлена позднее</p></a><a class="quick-card" href="#management"><span>06</span><h3>Руководитель организации</h3><p>Сведения о директоре и руководстве</p></a><a class="quick-card" href="#staff"><span>07</span><h3>Педагогический состав</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#facilities"><span>08</span><h3>Материально-техническое обеспечение и оснащённость образовательного процесса. Доступная среда</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#paid"><span>09</span><h3>Платные образовательные услуги</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#finance"><span>10</span><h3>Финансово-хозяйственная деятельность</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#vacancies"><span>11</span><h3>Вакантные места для приёма (перевода) обучающихся</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#support"><span>12</span><h3>Стипендии и меры поддержки обучающихся</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#international"><span>13</span><h3>Международное сотрудничество</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#food"><span>14</span><h3>Организация питания в образовательной организации</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="faq.html"><span>15</span><h3>Ответы на часто задаваемые вопросы</h3><p>Переход к разделу вопросов и ответов</p></a><a class="quick-card" href="#medical"><span>16</span><h3>Сведения о наличии медицинского кабинета</h3><p>Сведения будут добавлены позднее</p></a></div></div></section><section class="section soft" id="basic"><div class="container"><div class="content">
+<main id="main"><!--
+  D. КАРТА КОНТЕНТА (демонстрационный макет — подготовка под реальные данные)
+
+  1) Микроразметка. Блок «Основные сведения» обёрнут в itemscope +
+     itemtype="https://schema.org/EducationalOrganization"; официальные
+     название и тип помечены также свойством name. Остальные itemprop
+     (fullName, regDate, nameUchred, rucovodstvo, ustavDocLink и т.д.)
+     следуют схеме микроданных спецсайта «Сведения об образовательной
+     организации» (методические рекомендации Минпросвещения). Методички
+     обновляются: перед публикацией на WordPress сверить состав itemprop
+     и значение itemtype с версией методических рекомендаций, действующей
+     на дату запуска.
+
+  2) Разделы, ожидающие наполнения (заглушки .empty-state; при переносе
+     каждый становится отдельной страницей спецсайта с якорем current id):
+     #structure   — структура и органы управления (+ стр. organs.html)
+     #education   — образовательные программы: код/профессность, квалификация,
+                    форма и срок обучения, бюджетные/платные места, контрольные цифры
+     #standards   — ФГОС по каждой специальности (ссылки на документы)
+     #staff       — педагогический состав: ФИО, должность, образование,
+                    квалификация, стаж (таблица)
+     #facilities  — материально-техническое обеспечение, в т.ч. доступная среда
+     #paid        — платные образовательные услуги (прайс-лист)
+     #finance     — финансово-хозяйственная деятельность (форма отчёта)
+     #vacancies   — вакантные места для приёма (перевода) по каждой программе
+     #support     — стипендии и меры поддержки обучающихся
+     #international — международное сотрудничество
+     #food        — организация питания
+     #medical     — медицинский кабинет
+     Заполненные сейчас: #basic (основные сведения), #docs (устав; остальное —
+     заглушка), #management (руководитель), а также карточка организации.
+
+  3) Заполненные реквизиты (адрес, телефон, e-mail, ОГРН/дата регистрации)
+     брать из legal.html — там официальные данные ЧПОУ «СПК».
+--><section class="page-hero"><div class="container"><span class="eyebrow">Официальные сведения</span><h1>Сведения об образовательной организации</h1><p>Официальные сведения о ЧПОУ «СПК». Разделы и пункты меню сформированы по материалам колледжа; часть подразделов будет заполнена после подготовки и передачи документов.</p></div></section><section class="section" id="sveden-index"><div class="container"><div class="callout"><strong>Сведения по предоставленным материалам.</strong> Заполнены данные из документов и последней информации колледжа. Остальные подразделы будут дополняться после получения и утверждения соответствующих материалов.</div><div class="sveden-grid"><a class="quick-card" href="#basic"><span>01</span><h3>Основные сведения</h3><p>Официальное название, дата создания, учредитель, адрес и контакты</p></a><a class="quick-card" href="organs.html"><span>02</span><h3>Структура и органы управления</h3><p>Раздел будет заполнен после подготовки документов</p></a><a class="quick-card" href="#docs"><span>03</span><h3>Документы</h3><p>Устав и положения колледжа</p></a><a class="quick-card" href="#education"><span>04</span><h3>Образование</h3><p>Информация будет добавлена позднее</p></a><a class="quick-card" href="#standards"><span>05</span><h3>Образовательные стандарты и требования</h3><p>Информация будет добавлена позднее</p></a><a class="quick-card" href="#management"><span>06</span><h3>Руководитель организации</h3><p>Сведения о директоре и руководстве</p></a><a class="quick-card" href="#staff"><span>07</span><h3>Педагогический состав</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#facilities"><span>08</span><h3>Материально-техническое обеспечение и оснащённость образовательного процесса. Доступная среда</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#paid"><span>09</span><h3>Платные образовательные услуги</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#finance"><span>10</span><h3>Финансово-хозяйственная деятельность</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#vacancies"><span>11</span><h3>Вакантные места для приёма (перевода) обучающихся</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#support"><span>12</span><h3>Стипендии и меры поддержки обучающихся</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#international"><span>13</span><h3>Международное сотрудничество</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="#food"><span>14</span><h3>Организация питания в образовательной организации</h3><p>Раздел будет заполнен позднее</p></a><a class="quick-card" href="faq.html"><span>15</span><h3>Ответы на часто задаваемые вопросы</h3><p>Переход к разделу вопросов и ответов</p></a><a class="quick-card" href="#medical"><span>16</span><h3>Сведения о наличии медицинского кабинета</h3><p>Сведения будут добавлены позднее</p></a></div></div></section><section class="section soft" id="basic"><div class="container"><div class="content">
 <h2>Основные сведения</h2>
 <div itemscope="" itemtype="https://schema.org/EducationalOrganization">
 <table class="official-data-table"><tbody>
-<tr><th scope="row">Официальное название образовательной организации</th><td itemprop="fullName">Частное профессиональное образовательное учреждение «Современный политехнический колледж»</td></tr>
+<tr><th scope="row">Официальное название образовательной организации</th><td itemprop="fullName name">Частное профессиональное образовательное учреждение «Современный политехнический колледж»</td></tr>
 <tr><th scope="row">Сокращённое название образовательной организации</th><td itemprop="shortName">ЧПОУ «СПК»</td></tr><tr><th scope="row">Тип и организационно-правовая форма</th><td>Профессиональная образовательная организация; частное учреждение</td></tr>
 <tr><th scope="row">Дата создания образовательной организации</th><td><time datetime="2026-06-16" itemprop="regDate">16 июня 2026 года</time></td></tr>
 <tr><th scope="row">Учредитель</th><td itemprop="uchredLaw"><span itemprop="nameUchred">Горшенина Елена Викторовна</span></td></tr><tr><th scope="row">Руководитель</th><td>Директор — Горшенина Елена Викторовна</td></tr>
@@ -95,6 +119,7 @@
 <h2>Документы</h2>
 <ul class="document-list">
 <li><a href="documents/ustav-spk.pdf" itemprop="ustavDocLink" rel="noopener" target="_blank">Устав ЧПОУ «СПК» (PDF)</a><span class="document-meta">Утверждён решением единственного учредителя № 1 от 27.05.2026</span></li>
+<li><a href="documents/Лист записи ЕГРЮЛ.pdf" itemprop="egrulRecordLink" rel="noopener" target="_blank">Лист записи ЕГРЮЛ (PDF)</a><span class="document-meta">Внесена запись о создании юридического лица от 16.06.2026 · ОГРН 1265600004230</span></li>
 </ul>
 <div class="empty-state compact-empty">
 <h3>Остальные документы будут добавлены позднее</h3>
